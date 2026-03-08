@@ -1,0 +1,45 @@
+import streamlit as st
+from openai import OpenAI
+
+client = OpenAI(api_key="YOUR_API_KEY")
+
+st.title("AI Brand Tweet Generator")
+
+brand = st.text_input("Brand Name")
+industry = st.text_input("Industry / Category")
+objective = st.selectbox(
+    "Campaign Objective",
+    ["Engagement", "Promotion", "Brand Awareness"]
+)
+
+product = st.text_area("Describe the product")
+
+if st.button("Generate Tweets"):
+
+    prompt = f"""
+    Brand Name: {brand}
+    Industry: {industry}
+    Campaign Objective: {objective}
+    Product: {product}
+
+    1. Analyze the brand voice.
+    Provide:
+    - Tone
+    - Target Audience
+    - Content Themes
+
+    2. Generate 10 tweets matching the brand tone.
+
+    Tweets should include:
+    - engaging
+    - promotional
+    - witty
+    - informative
+    """
+
+    response = client.chat.completions.create(
+        model="gpt-4.1-mini",
+        messages=[{"role": "user", "content": prompt}]
+    )
+
+    st.write(response.choices[0].message.content)
